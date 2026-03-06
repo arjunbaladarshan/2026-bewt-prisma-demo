@@ -1,0 +1,28 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model user {
+  UserID   Int    @id @default(autoincrement())
+  UserName String @db.VarChar(255)
+  Password String @db.VarChar(255)
+}
+
+model faculty {
+  FacultyID   Int    @id @default(autoincrement())
+  FacultyName String @db.VarChar(255)
+  FacultyInitial String @db.VarChar(255)
+}
+
+model students {
+  StudentID       Int     @id @default(autoincrement())
+  StudentName     String? @db.VarChar(45)
+  StudentRollNo   String? @db.VarChar(45)
+  StudentSemester Int?
+  StudentImage    String? @db.VarChar(300)
+}
